@@ -5,7 +5,7 @@ export const config = { matcher: ['/((?!api/|home/|_vercel).*)'] };
 //   /test, /demo     -> /home/test|demo/  fixed pages
 //   /img/..., files  -> /home/img/...
 //   /<client-slug>   -> /home/lp/         one shared lead page; it reads the slug and loads the client from Supabase
-const STATIC_PAGES = { 'neighbors-ac': '/home/neighbors-ac/', 'neighbors-ac-test': '/home/neighbors-ac/' };
+const STATIC_PAGES = { 'neighbors-ac': '/home/neighbors-ac/', 'neighbors-ac-test': '/home/neighbors-ac/', 'privacy': '/home/privacy/' };
 const FIXED = new Set(['test', 'demo', 'img', 'lp', 'privacy', 'terms']);
 
 export default function middleware(request) {
