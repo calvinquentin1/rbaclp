@@ -119,6 +119,31 @@ tr.group td{background:var(--page);font-weight:700;font-size:12.5px;letter-spaci
 .seetops:hover{border-color:var(--lav-2)}
 @media (max-width:900px){.tops,.edge{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.tops,.edge{grid-template-columns:1fr}}
+.subswitch{display:flex;justify-content:center;gap:4px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:calc(100% - 32px)}
+.subswitch button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 14px var(--body);padding:8px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.subswitch button[aria-selected="true"]{background:var(--card-2);color:var(--lav);box-shadow:inset 0 0 0 1px var(--lav-2)}
+.subswitch button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+@media (max-width:430px){.subswitch button{padding:7px 12px;font-size:13px}}
+.sfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sfilters button{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 14px var(--body);padding:8px 16px;border-radius:999px;cursor:pointer}
+.sfilters button[aria-pressed="true"]{border-color:var(--lav-2);color:var(--lav)}
+.sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.site[hidden]{display:none}
+.site{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.site .shot{display:block;background:#fff;aspect-ratio:360/440;overflow:hidden;border-bottom:1px solid var(--line)}
+.site .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.site .shot:hover img{transform:scale(1.03)}
+.smeta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+.smeta h3{font-size:15.5px;font-weight:700;line-height:1.25}
+.smeta .city{font-size:13px;color:var(--muted)}
+.smeta .stars{font-size:13px;color:var(--muted)} .smeta .stars b{color:var(--signal)}
+.smeta p{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.smeta .go{margin-top:auto;padding-top:8px;font-size:13px;color:var(--lav);text-decoration:none;overflow-wrap:anywhere}
+.trade{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 8px;background:rgba(201,181,240,.14);color:var(--lav-2)}
+.trade.roof{background:var(--signal-soft);color:var(--signal)}
+@media (max-width:1000px){.sites{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.sites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.sites{gap:10px}.smeta{padding:12px}.smeta p{display:none}}
 .callout{margin-top:20px;background:var(--card-2);border-radius:14px;padding:16px 20px;font-size:15px;color:var(--muted)}
 .callout b{color:var(--ink)}
 
@@ -349,6 +374,8 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
 </div>
 
 <div id="view-fo" role="tabpanel" aria-labelledby="tab-fo" hidden>
+<div class="subswitch" role="tablist" aria-label="Front Office pages"><button role="tab" id="sub-pricing" aria-controls="fo-pricing" aria-selected="true" data-sub="pricing">Pricing</button><button role="tab" id="sub-research" aria-controls="fo-research" aria-selected="false" data-sub="research">What top websites have</button></div>
+<div id="fo-pricing" role="tabpanel" aria-labelledby="sub-pricing">
 <div class="wrap">
 
   <header class="hero">
@@ -360,7 +387,7 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
       <span><svg><use href="#ck"/></svg>Already have a CRM? We build into it</span>
       <span><svg><use href="#ck"/></svg>Unlimited website edits</span>
     </div>
-    <button type="button" class="seetops" data-scroll="top-sites">See what the top HVAC and roofing websites have <span aria-hidden="true">&darr;</span></button>
+    <button type="button" class="seetops" data-sub-go="research">See what the top HVAC and roofing websites have <span aria-hidden="true">&rarr;</span></button>
   </header>
 
   <div class="plans">
@@ -500,37 +527,6 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
   </div>
 </section>
 
-<section style="padding-top:0" id="top-sites">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">What the best websites have</span>
-      <h2>What the top HVAC and roofing websites all have in common</h2>
-      <p>We studied 16 of the most-reviewed HVAC and roofing companies in the US (every one 4.8 stars or higher, about 1,000 to 40,000 Google reviews) on a phone screen, and counted what they all do. Your website is built to this list, sized for your business.</p>
-    </div>
-    <div class="tops">
-      <div class="top"><span class="n">01</span><h3>Tap-to-call on the first screen</h3><p>The phone number taps to call without scrolling.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span><b>15</b> of 16</span></div></div>
-      <div class="top"><span class="n">02</span><h3>Book, schedule or quote button up top</h3><p>A clear next step right next to the call button.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
-      <div class="top"><span class="n">03</span><h3>The town in the page title</h3><p>The title Google shows names the service and the town.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><b>12</b> of 16</span></div></div>
-      <div class="top"><span class="n">04</span><h3>One page per service</h3><p>AC repair, furnace install and roof replacement each get their own page.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
-      <div class="top"><span class="n">05</span><h3>Pages for the towns they serve</h3><p>A real page for each town, not copy-paste. 14 of 16 have 10 or more.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
-      <div class="top"><span class="n">06</span><h3>Reviews on the home page</h3><p>With the review count and a link to the Google profile.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
-      <div class="top"><span class="n">07</span><h3>A financing page</h3><p>Monthly payment options for big jobs.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span><b>14</b> of 16</span></div></div>
-      <div class="top"><span class="n">08</span><h3>A blog kept up to date</h3><p>Guides and answers to homeowner questions, updated in the last 90 days.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><b>12</b> of 16</span></div></div>
-      <div class="top"><span class="n">09</span><h3>24/7 or emergency wording</h3><p>Says when and how to reach them after hours.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>11</b> of 16</span></div></div>
-      <div class="top"><span class="n">10</span><h3>A call button that follows you down the page</h3><p>A bar with Call (and often Text or Book) that stays on screen.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>10</b> of 16</span></div></div>
-      <div class="top"><span class="n">11</span><h3>Business info coded for Google</h3><p>Hours, phone and address in a format Google reads.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>11</b> of 16</span></div></div>
-      <div class="top extra"><span class="n">12</span><h3>A trade extra</h3><p><b style="color:var(--ink)">HVAC:</b> online booking (7 of 8) and a coupons page (8 of 8).<br><b style="color:var(--ink)">Roofing:</b> instant quote tool (5 of 8) and "free inspection" up top (5 of 8).</p></div>
-    </div>
-    <div class="sec-head" style="margin:44px 0 18px"><h3 style="font-size:20px;color:var(--lav)">Few of the top sites do these yet. Yours can.</h3></div>
-    <div class="edge">
-      <div><b>5 of 16</b>show stars and the review count on the first screen.</div>
-      <div><b>5 of 16</b>show a real photo of their crew or truck up top.</div>
-      <div><b>3 of 16</b>have a light home page (under 2 MB) that loads fast on a phone.</div>
-    </div>
-    <p class="callout"><b>How we counted:</b> each company's website on a phone, checked on 2 Dec 2026. Financing, blog and booking tools are added when they fit your business. A great website helps people pick you; no one can honestly promise a Google ranking.</p>
-  </div>
-</section>
-
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
@@ -580,6 +576,93 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
   <footer><span>Cosa · Front Office</span><span>No setup fee on any plan</span></footer>
 </div>
 </div>
+<div id="fo-research" role="tabpanel" aria-labelledby="sub-research" hidden>
+<section id="top-sites">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Our research</span>
+      <h1 style="font-size:clamp(32px,5vw,52px);color:var(--lav);font-weight:800">What the top HVAC and roofing websites all have in common</h1>
+      <p>We studied 16 of the most-reviewed HVAC and roofing companies in the US (every one 4.8 stars or higher, about 1,000 to 40,000 Google reviews) on a phone screen, and counted what they all do. Your website is built to this list, sized for your business.</p>
+    </div>
+    <div class="tops">
+      <div class="top"><span class="n">01</span><h3>Tap-to-call on the first screen</h3><p>The phone number taps to call without scrolling.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span><b>15</b> of 16</span></div></div>
+      <div class="top"><span class="n">02</span><h3>Book, schedule or quote button up top</h3><p>A clear next step right next to the call button.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">03</span><h3>The town in the page title</h3><p>The title Google shows names the service and the town.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><b>12</b> of 16</span></div></div>
+      <div class="top"><span class="n">04</span><h3>One page per service</h3><p>AC repair, furnace install and roof replacement each get their own page.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">05</span><h3>Pages for the towns they serve</h3><p>A real page for each town, not copy-paste. 14 of 16 have 10 or more.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">06</span><h3>Reviews on the home page</h3><p>With the review count and a link to the Google profile.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">07</span><h3>A financing page</h3><p>Monthly payment options for big jobs.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span><b>14</b> of 16</span></div></div>
+      <div class="top"><span class="n">08</span><h3>A blog kept up to date</h3><p>Guides and answers to homeowner questions, updated in the last 90 days.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><b>12</b> of 16</span></div></div>
+      <div class="top"><span class="n">09</span><h3>24/7 or emergency wording</h3><p>Says when and how to reach them after hours.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>11</b> of 16</span></div></div>
+      <div class="top"><span class="n">10</span><h3>A call button that follows you down the page</h3><p>A bar with Call (and often Text or Book) that stays on screen.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>10</b> of 16</span></div></div>
+      <div class="top"><span class="n">11</span><h3>Business info coded for Google</h3><p>Hours, phone and address in a format Google reads.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>11</b> of 16</span></div></div>
+      <div class="top extra"><span class="n">12</span><h3>A trade extra</h3><p><b style="color:var(--ink)">HVAC:</b> online booking (7 of 8) and a coupons page (8 of 8).<br><b style="color:var(--ink)">Roofing:</b> instant quote tool (5 of 8) and "free inspection" up top (5 of 8).</p></div>
+    </div>
+    <div class="sec-head" style="margin:44px 0 18px"><h3 style="font-size:20px;color:var(--lav)">Few of the top sites do these yet. Yours can.</h3></div>
+    <div class="edge">
+      <div><b>5 of 16</b>show stars and the review count on the first screen.</div>
+      <div><b>5 of 16</b>show a real photo of their crew or truck up top.</div>
+      <div><b>3 of 16</b>have a light home page (under 2 MB) that loads fast on a phone.</div>
+    </div>
+    <div class="sec-head" style="margin:56px 0 18px">
+      <span class="kicker">The 16 websites</span>
+      <h2>See them for yourself</h2>
+      <p>Each company's home page as it looks on a phone (2 Dec 2026). Tap one to open the real site.</p>
+    </div>
+    <div class="sfilters" role="group" aria-label="Filter websites"><button type="button" aria-pressed="true" data-f="all">All 16</button><button type="button" aria-pressed="false" data-f="hvac">HVAC (8)</button><button type="button" aria-pressed="false" data-f="roof">Roofing (8)</button></div>
+    <div class="sites">
+      <article class="site" data-t="hvac"><a class="shot" href="https://airtimeaz.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/airtime.jpg" alt="AirTime Cooling, Heating & Plumbing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>AirTime Cooling, Heating & Plumbing</h3><span class="city">Phoenix (Mesa), AZ</span><span class="stars"><b>&#9733; 5.0</b> &middot; 1,595 Google reviews</span><p>Google, BBB and Yelp badges above the headline, the metro in the headline, and Book Now, Call and Financing buttons. A light, fast page.</p><a class="go" href="https://airtimeaz.com" target="_blank" rel="noopener">airtimeaz.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://callmilestone.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/milestone.jpg" alt="Milestone Electric, A/C & Plumbing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>Milestone Electric, A/C & Plumbing</h3><span class="city">Dallas-Fort Worth, TX</span><span class="stars"><b>&#9733; 4.9</b> &middot; 40,208+ Google reviews</span><p>Call and Schedule pinned to the top, 40,208+ Google reviews and "here 24/7". Proof first.</p><a class="go" href="https://callmilestone.com" target="_blank" rel="noopener">callmilestone.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://reliableair.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/reliable-heating-air.jpg" alt="Reliable Heating & Air website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>Reliable Heating & Air</h3><span class="city">Atlanta, GA</span><span class="stars"><b>&#9733; 4.8</b> &middot; 20,069 Google reviews</span><p>Real crew and van, a clear monthly-payment offer, Book Now and phone buttons, then a "How can we help?" picker.</p><a class="go" href="https://reliableair.com" target="_blank" rel="noopener">reliableair.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://morrisjenkins.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/morris-jenkins.jpg" alt="Morris-Jenkins website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>Morris-Jenkins</h3><span class="city">Charlotte, NC</span><span class="stars"><b>&#9733; 4.9</b> &middot; 33,886 Google reviews</span><p>One friendly real person, one big Schedule button, and a call and text bar at the bottom.</p><a class="go" href="https://morrisjenkins.com" target="_blank" rel="noopener">morrisjenkins.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://applewoodfixit.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/applewood.jpg" alt="Applewood Plumbing Heating & Electric website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>Applewood Plumbing Heating & Electric</h3><span class="city">Denver, CO</span><span class="stars"><b>&#9733; 4.8</b> &middot; 17,000+ Google reviews</span><p>Crew and truck photo, the city in the headline, "50+ years, 7 days a week", and big Call and Book Now buttons.</p><a class="go" href="https://applewoodfixit.com" target="_blank" rel="noopener">applewoodfixit.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://leecompany.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/lee-company.jpg" alt="Lee Company website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>Lee Company</h3><span class="city">Nashville, TN (4 states)</span><span class="stars"><b>&#9733; 4.8</b> &middot; 13,812 Google reviews</span><p>A big regional brand with its own booking app and a page for every service.</p><a class="go" href="https://leecompany.com" target="_blank" rel="noopener">leecompany.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://abmay.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/ab-may.jpg" alt="A.B. May website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>A.B. May</h3><span class="city">Kansas City, MO</span><span class="stars"><b>&#9733; 4.8</b> &middot; 17,058 Google reviews</span><p>Text, Call and Book Now buttons that follow you down the page.</p><a class="go" href="https://abmay.com" target="_blank" rel="noopener">abmay.com &#8599;</a></div></article>
+      <article class="site" data-t="hvac"><a class="shot" href="https://customairco.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/custom-air.jpg" alt="Custom Air website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade hvac">HVAC</span><h3>Custom Air</h3><span class="city">Columbus, OH</span><span class="stars"><b>&#9733; 4.9</b> &middot; 1,128 Google reviews</span><p>A priced offer up top and a review widget with the count, linked to Google.</p><a class="go" href="https://customairco.com" target="_blank" rel="noopener">customairco.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://amstillroofing.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/amstill-roofing.jpg" alt="Amstill Roofing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Amstill Roofing</h3><span class="city">Houston, TX</span><span class="stars"><b>&#9733; 4.9</b> &middot; 1,200+ Google reviews</span><p>Google 4.9 badge and review count up top, a real crew photo, and an instant quote tool.</p><a class="go" href="https://amstillroofing.com" target="_blank" rel="noopener">amstillroofing.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://findlayroofing.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/findlay-roofing.jpg" alt="Findlay Roofing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Findlay Roofing</h3><span class="city">Atlanta, GA</span><span class="stars"><b>&#9733; 4.8</b> &middot; 3,596 Google reviews</span><p>A quote form on the first screen plus Text, Call, Email and Chat buttons. Instant quote tool.</p><a class="go" href="https://findlayroofing.com" target="_blank" rel="noopener">findlayroofing.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://westfallroofing.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/westfall-roofing.jpg" alt="Westfall Roofing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Westfall Roofing</h3><span class="city">Tampa, FL</span><span class="stars"><b>&#9733; 4.8</b> &middot; 1,793 Google reviews</span><p>A quote form right on the first screen and an instant quote tool.</p><a class="go" href="https://westfallroofing.com" target="_blank" rel="noopener">westfallroofing.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://christianbrothersroofingllc.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/christian-brothers-roofing.jpg" alt="Christian Brothers Roofing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Christian Brothers Roofing</h3><span class="city">Kansas City, MO</span><span class="stars"><b>&#9733; 5.0</b> &middot; 1,758 Google reviews</span><p>A perfect 5.0 rating with 1,700+ reviews and a free inspection offer.</p><a class="go" href="https://christianbrothersroofingllc.com" target="_blank" rel="noopener">christianbrothersroofingllc.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://indyroofandrestoration.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/indy-roof.jpg" alt="Indy Roof & Restoration website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Indy Roof & Restoration</h3><span class="city">Indianapolis, IN</span><span class="stars"><b>&#9733; 4.9</b> &middot; 2,080 Google reviews</span><p>Phone and Instant Quote at the top, the city in the headline, and "4.9 stars from 2,300+ Google reviews" linked to Google. A light, fast page.</p><a class="go" href="https://indyroofandrestoration.com" target="_blank" rel="noopener">indyroofandrestoration.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://bluehammerroofing.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/blue-hammer.jpg" alt="Blue Hammer Roofing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Blue Hammer Roofing</h3><span class="city">Dallas, TX</span><span class="stars"><b>&#9733; 4.9</b> &middot; 1,240 Google reviews</span><p>Residential, commercial and storm pages, a free inspection offer, and a light, fast page.</p><a class="go" href="https://bluehammerroofing.com" target="_blank" rel="noopener">bluehammerroofing.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://phoenixroofingandrepair.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/phoenix-roofing-repair.jpg" alt="Phoenix Roofing & Repair website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Phoenix Roofing & Repair</h3><span class="city">Phoenix, AZ</span><span class="stars"><b>&#9733; 4.9</b> &middot; 993 Google reviews</span><p>Stars and review count on the first screen, plus a text-us option.</p><a class="go" href="https://phoenixroofingandrepair.com" target="_blank" rel="noopener">phoenixroofingandrepair.com &#8599;</a></div></article>
+      <article class="site" data-t="roof"><a class="shot" href="https://janneyroofing.com" target="_blank" rel="noopener"><img src="/front-office/top-sites/janney-roofing.jpg" alt="Janney Roofing website on a phone" loading="lazy" width="360" height="700"></a>
+        <div class="smeta"><span class="trade roof">Roofing</span><h3>Janney Roofing</h3><span class="city">Orlando, FL</span><span class="stars"><b>&#9733; 4.9</b> &middot; 1,957 Google reviews</span><p>An instant quote tool, chat, and a free inspection offer up top.</p><a class="go" href="https://janneyroofing.com" target="_blank" rel="noopener">janneyroofing.com &#8599;</a></div></article>
+    </div>
+    <p class="callout"><b>How we counted:</b> each company's website on a phone, checked on 2 Dec 2026. Review counts are from public Google data or the company's own site (2026) and change daily. We're not connected to these companies. Financing, blog and booking tools are added when they fit your business. A great website helps people pick you; no one can honestly promise a Google ranking.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="close">
+    <div>
+      <h2>Want a website built to this list?</h2>
+      <p>It comes with the Front Office + Website plan.</p>
+    </div>
+    <div class="sum">
+      <div class="hl"><span>Front Office + Website</span><span>$397/mo</span></div>
+      <div><a href="#front-office" data-sub-go="pricing" style="color:var(--lav)">See Front Office pricing &rarr;</a></div>
+    </div>
+  </div>
+  <footer><span>Cosa · Research</span><span>Counted 2 Dec 2026</span></footer>
+</div>
+</div>
+</div>
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.switch [role=tab]'));
@@ -591,16 +674,26 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
     for(var k in views)views[k].hidden=(k!==v);
     document.getElementById('navlabel').textContent=labels[v];
     document.title='Cosa | '+labels[v].replace(' pricing','')+' Pricing';
-    if(push){try{history.replaceState(null,'',v==='fo'?'#front-office':'#ads');}catch(e){} window.scrollTo({top:0,behavior:'smooth'});}
+    if(push){try{history.replaceState(null,'',v==='fo'?(curSub==='research'?'#top-websites':'#front-office'):'#ads');}catch(e){} window.scrollTo({top:0,behavior:'smooth'});}
   }
   tabs.forEach(function(t,i){
     t.addEventListener('click',function(){show(t.dataset.view,true);});
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.view,true);}});
   });
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.go,true);});});
+  var curSub='pricing',subs=[].slice.call(document.querySelectorAll('.subswitch [role=tab]'));
+  function showSub(v,push){curSub=v==='research'?'research':'pricing';
+    subs.forEach(function(t){var on=t.dataset.sub===curSub;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+    document.getElementById('fo-pricing').hidden=curSub!=='pricing';document.getElementById('fo-research').hidden=curSub!=='research';
+    if(push){try{history.replaceState(null,'',curSub==='research'?'#top-websites':'#front-office');}catch(e){} window.scrollTo({top:0,behavior:'smooth'});}}
+  subs.forEach(function(t,i){t.addEventListener('click',function(){showSub(t.dataset.sub,true);});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=subs[(i+1)%subs.length];n.focus();showSub(n.dataset.sub,true);}});});
+  document.querySelectorAll('[data-sub-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show('fo',false);showSub(a.dataset.subGo,true);});});
+  var fb=[].slice.call(document.querySelectorAll('.sfilters button'));fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.querySelectorAll('.site').forEach(function(c){c.hidden=!(b.dataset.f==='all'||c.dataset.t===b.dataset.f);});});});
+  function pick(){var h=location.hash;if(/top-websites|research/.test(h)){showSub('research',false);return 'fo';}showSub('pricing',false);return /front-office|fo/.test(h)?'fo':'ads';}
   document.querySelectorAll('[data-scroll]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
-  show(/front-office|fo/.test(location.hash)?'fo':'ads',false);
-  window.addEventListener('hashchange',function(){show(/front-office|fo/.test(location.hash)?'fo':'ads',false);});
+  show(pick(),false);
+  window.addEventListener('hashchange',function(){show(pick(),false);});
 
   // calculator
   var job=document.getElementById('job'),day=document.getElementById('day'),fee=1197;
