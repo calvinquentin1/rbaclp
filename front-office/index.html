@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Cosa Front Office | Pricing</title>
-<meta name="description" content="Cosa Front Office: AI receptionist for calls and texts, Google review agent, local texting number, CRM and Google presence for $297/month. Add a website for $397/month total.">
+<title>Cosa | Pricing</title>
+<meta name="description" content="Cosa pricing. Meta ads program from $1,197/month with no setup fee. Front Office: AI receptionist for calls and texts, Google review agent, local texting number, CRM and Google presence for $297/month. Add a website for $397/month total.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -137,6 +137,39 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
   .price b{font-size:48px}
   .nav span{display:none}
 }
+
+/* view switcher */
+.switch-wrap{position:sticky;top:0;z-index:20;background:rgba(22,22,26,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.switch-in{display:flex;justify-content:center;padding-block:12px}
+.switch{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px}
+.switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 15px var(--body);padding:10px 22px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.switch button svg{width:18px;height:18px}
+.switch button[aria-selected="true"]{background:var(--signal);color:#1a1209}
+.switch button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+[hidden]{display:none!important}
+/* ads view extras */
+.budget{margin-top:22px;text-align:center;color:var(--muted);font-size:15px}
+.budget b{color:var(--ink)}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.calc label{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-bottom:8px}
+.field{display:flex;align-items:center;background:var(--page);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:18px}
+.field span{color:var(--muted);font-weight:600}
+.field input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:700 22px var(--display);padding:12px 8px;outline:none}
+.field:focus-within{border-color:var(--signal)}
+.terms{display:flex;gap:8px;flex-wrap:wrap}
+.terms button{appearance:none;flex:1;min-width:110px;border:1px solid var(--line);background:var(--page);color:var(--ink);border-radius:12px;padding:10px;font:600 14px var(--body);cursor:pointer}
+.terms button[aria-pressed="true"]{border-color:var(--signal);background:var(--signal-soft)}
+.terms button small{display:block;color:var(--muted);font-weight:500}
+.result{background:linear-gradient(135deg,#2a2433,#202026);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.result .line{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:15px}
+.result .line b{color:var(--ink);font-family:var(--display)}
+.result .total{border-top:1px solid var(--line);padding-top:12px}
+.result .big{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);color:var(--lav);line-height:1.15}
+.result .fine{font-size:13px;color:var(--muted)}
+.calc>*{min-width:0} .field input{width:100%}
+@media (max-width:920px){.calc{grid-template-columns:1fr}}
+@media (max-width:600px){.calc{padding:20px}}
+@media (max-width:600px){.switch button{padding:9px 14px;font-size:14px}.switch button svg{display:none}}
 </style>
 </head>
 <body>
@@ -147,7 +180,157 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
 </svg>
 
 <div class="wrap">
-  <nav class="nav"><div class="logo"><i></i>COSA</div><span>Front Office pricing</span></nav>
+  <nav class="nav"><div class="logo"><i></i>COSA</div><span id="navlabel">Pricing</span></nav>
+</div>
+<div class="switch-wrap"><div class="wrap switch-in">
+  <div class="switch" role="tablist" aria-label="Choose a program">
+    <button role="tab" id="tab-ads" aria-controls="view-ads" aria-selected="true" data-view="ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Ads program</button>
+    <button role="tab" id="tab-fo" aria-controls="view-fo" aria-selected="false" data-view="fo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Front Office</button>
+  </div>
+</div></div>
+<div id="view-ads" role="tabpanel" aria-labelledby="tab-ads">
+<div class="wrap">
+  <header class="hero">
+    <span class="pill"><b>No setup fee</b> · Live in about 2 weeks</span>
+    <h1>Facebook and Instagram ads that bring <em>homeowners asking for quotes.</em></h1>
+    <p>We build and run Meta ads for your business, in your company's ad account. The leads come only to you, not shared with other contractors.</p>
+    <div class="chips">
+      <span><svg><use href="#ck"/></svg>No setup fee</span>
+      <span><svg><use href="#ck"/></svg>You add us as a partner and can remove us anytime</span>
+      <span><svg><use href="#ck"/></svg>Leads go only to you</span>
+    </div>
+  </header>
+  <div class="plans">
+    <article class="plan"> 
+      <h3>Month to month</h3>
+      <p class="for">Try it with no commitment past the current month.</p>
+      <div class="price"><b>$1,997</b><span>/month</span></div>
+      <p class="nosetup">No setup fee</p>
+      <hr>
+      <ul><li><svg><use href="#ck"/></svg>Ad strategy and targeting for your area</li><li><svg><use href="#ck"/></svg>New ad creative, tested and refreshed</li><li><svg><use href="#ck"/></svg>Landing page or lead form built for you</li><li><svg><use href="#ck"/></svg>Tracking set up so we see which ads bring leads</li><li><svg><use href="#ck"/></svg>New leads sent to you right away</li><li><svg><use href="#ck"/></svg>Ads managed and adjusted every week</li><li><svg><use href="#ck"/></svg>Monthly report in plain numbers</li></ul>
+      <p class="foot">No setup fee. Ad budget paid to Meta separately.</p>
+    </article>
+    <article class="plan"> 
+      <h3>2 months</h3>
+      <p class="for">Gives Facebook time to learn who your customers are.</p>
+      <div class="price"><b>$1,497</b><span>/month</span></div>
+      <p class="save">Save $500/month</p>
+      <hr>
+      <ul><li><svg><use href="#ck"/></svg>Ad strategy and targeting for your area</li><li><svg><use href="#ck"/></svg>New ad creative, tested and refreshed</li><li><svg><use href="#ck"/></svg>Landing page or lead form built for you</li><li><svg><use href="#ck"/></svg>Tracking set up so we see which ads bring leads</li><li><svg><use href="#ck"/></svg>New leads sent to you right away</li><li><svg><use href="#ck"/></svg>Ads managed and adjusted every week</li><li><svg><use href="#ck"/></svg>Monthly report in plain numbers</li></ul>
+      <p class="foot">No setup fee. Ad budget paid to Meta separately.</p>
+    </article>
+    <article class="plan best"><span class="badge">Best value</span>
+      <h3>4 months</h3>
+      <p class="for">The most time for the ads to learn and improve, at the lowest price.</p>
+      <div class="price"><b>$1,197</b><span>/month</span></div>
+      <p class="save">Save $800/month</p>
+      <hr>
+      <ul><li><svg><use href="#ck"/></svg>Ad strategy and targeting for your area</li><li><svg><use href="#ck"/></svg>New ad creative, tested and refreshed</li><li><svg><use href="#ck"/></svg>Landing page or lead form built for you</li><li><svg><use href="#ck"/></svg>Tracking set up so we see which ads bring leads</li><li><svg><use href="#ck"/></svg>New leads sent to you right away</li><li><svg><use href="#ck"/></svg>Ads managed and adjusted every week</li><li><svg><use href="#ck"/></svg>Monthly report in plain numbers</li></ul>
+      <p class="foot">No setup fee. Ad budget paid to Meta separately.</p>
+    </article>
+  </div>
+  <p class="budget">Plus your ad budget: <b>at least $30 a day</b> (about $900 a month), paid straight to Meta, not to us.</p>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">The math</span>
+      <h2>Close one job and it pays for itself</h2>
+      <p>Type in your average job. This is just the math on your numbers, not a promise of results.</p>
+    </div>
+    <div class="calc">
+      <div>
+        <label for="job">Your average job</label>
+        <div class="field"><span>$</span><input id="job" inputmode="numeric" value="8,000" aria-label="Average job in dollars"></div>
+        <label for="day">Ad budget per day (minimum $30)</label>
+        <div class="field"><span>$</span><input id="day" inputmode="numeric" value="30" aria-label="Ad budget per day in dollars"></div>
+        <label>Plan</label>
+        <div class="terms" role="group" aria-label="Plan">
+          <button type="button" data-fee="1997" aria-pressed="false">Month to month<small>$1,997/mo</small></button>
+          <button type="button" data-fee="1497" aria-pressed="false">2 months<small>$1,497/mo</small></button>
+          <button type="button" data-fee="1197" aria-pressed="true">4 months<small>$1,197/mo</small></button>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="line"><span>Our monthly fee</span><b id="r-fee">$1,197</b></div>
+        <div class="line"><span>Ad budget (to Meta, about 30 days)</span><b id="r-ads">$900</b></div>
+        <div class="line total"><span>Total per month</span><b id="r-total">$2,097</b></div>
+        <div class="big" id="r-big">One job covers about 3.8 months</div>
+        <p class="fine" id="r-fine">You need about 0.3 jobs a month to cover the cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What's included</span>
+      <h2>Everything to run ads, done for you</h2>
+      <p>Same work on every plan. A longer plan just costs less per month.</p>
+    </div>
+    <div class="feats">
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Strategy and targeting</h3><p>We aim the ads at homeowners in the towns you serve, for the jobs you want more of.</p><p class="win">Your budget goes to people who could actually hire you.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></div><h3>Ad creative</h3><p>We write and design the ads, test several at once, and replace the ones that don't bring leads.</p><p class="win">You never have to make an ad or learn Ads Manager.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Landing page or lead form</h3><p>A page or form built for your business that turns a click into a name, a phone number and the job they need.</p><p class="win">Clicks become real people you can call.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Tracking</h3><p>We set up the tracking so we can see which ads bring leads and which just cost money.</p><p class="win">Budget moves to what works.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Leads sent right away</h3><p>New leads come straight to you, so you can call while they're still looking.</p><p class="win">You reach them while they are still deciding who to call.</p></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17v-6M13 17V7M17 17v-3"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div><h3>Weekly management, monthly report</h3><p>We check and adjust the ads every week and send a monthly report in plain numbers.</p><p class="win">You always know what you spent and what came in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What to expect</span>
+      <h2>From sign-up to running ads</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="dot">1</span><span class="when">Day 0</span><h3>You sign up</h3><p>Pick a plan and add us as a partner on your company's ad account.</p></div>
+      <div class="step"><span class="dot">2</span><span class="when">Week 1-2</span><h3>We build</h3><p>Ads, landing page or form, and tracking, built around your area and your jobs.</p></div>
+      <div class="step"><span class="dot">3</span><span class="when">About 2 weeks</span><h3>Ads go live</h3><p>Leads start coming to you. We watch the numbers every week.</p></div>
+      <div class="step"><span class="dot">4</span><span class="when">First month</span><h3>Facebook learns</h3><p>The ads learn who your customers are and get better as they go.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Questions</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is there a setup fee?</summary><p>No. You pay the monthly price for your plan, plus your ad budget to Meta.</p></details>
+      <details><summary>How much do I spend on ads?</summary><p>At least $30 a day, about $900 a month. It's paid straight to Meta on your card, not to us.</p></details>
+      <details><summary>How many leads will I get?</summary><p>Every market and budget is different, so nobody can honestly promise a number. We'd rather send you a few serious homeowners than a pile of tire-kickers.</p></details>
+      <details><summary>Whose ad account do the ads run in?</summary><p>Your company's. You add us as a partner, and you can remove us anytime.</p></details>
+      <details><summary>Are the leads shared with other contractors?</summary><p>No. The ads run for your business only, so every lead comes to you.</p></details>
+      <details><summary>What's the difference between the plans?</summary><p>The work is the same. Month to month has no commitment past the current month. The 2- and 4-month plans are a commitment for that time, at a lower monthly price.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="close">
+    <div>
+      <h2>More homeowners asking you for quotes.</h2>
+      <p>No setup fee. The longer the plan, the lower the price. Not ready for ads yet? <a href="#front-office" data-go="fo" style="color:var(--signal)">See the Front Office</a>.</p>
+    </div>
+    <div class="sum">
+      <div><span>Month to month</span><span>$1,997/mo</span></div>
+      <div><span>2 months</span><span>$1,497/mo</span></div>
+      <div class="hl"><span>4 months</span><span>$1,197/mo</span></div>
+    </div>
+  </div>
+  <footer><span>Cosa · Ads program</span><span>No setup fee · Ad budget paid to Meta</span></footer>
+</div>
+</div>
+
+<div id="view-fo" role="tabpanel" aria-labelledby="tab-fo" hidden>
+<div class="wrap">
 
   <header class="hero">
     <span class="pill"><b>No setup fee</b> · Live in about 2 weeks</span>
@@ -344,5 +527,48 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
   </div>
   <footer><span>Cosa · Front Office</span><span>No setup fee on any plan</span></footer>
 </div>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.switch [role=tab]'));
+  var views={ads:document.getElementById('view-ads'),fo:document.getElementById('view-fo')};
+  var labels={ads:'Ads program pricing',fo:'Front Office pricing'};
+  function show(v,push){
+    if(!views[v])v='ads';
+    tabs.forEach(function(t){var on=t.dataset.view===v;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+    for(var k in views)views[k].hidden=(k!==v);
+    document.getElementById('navlabel').textContent=labels[v];
+    document.title='Cosa | '+labels[v].replace(' pricing','')+' Pricing';
+    if(push){try{history.replaceState(null,'',v==='fo'?'#front-office':'#ads');}catch(e){} window.scrollTo({top:0,behavior:'smooth'});}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.dataset.view,true);});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.view,true);}});
+  });
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.go,true);});});
+  show(/front-office|fo/.test(location.hash)?'fo':'ads',false);
+  window.addEventListener('hashchange',function(){show(/front-office|fo/.test(location.hash)?'fo':'ads',false);});
+
+  // calculator
+  var job=document.getElementById('job'),day=document.getElementById('day'),fee=1197;
+  var termBtns=[].slice.call(document.querySelectorAll('.terms button'));
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  var num=function(el){return parseFloat(String(el.value).replace(/[^0-9.]/g,''))||0;};
+  function calc(){
+    var j=num(job),d=Math.max(num(day),30),ads=d*30,total=fee+ads;
+    document.getElementById('r-fee').textContent=money(fee);
+    document.getElementById('r-ads').textContent=money(ads);
+    document.getElementById('r-total').textContent=money(total);
+    var big=document.getElementById('r-big'),fine=document.getElementById('r-fine');
+    if(j<=0){big.textContent='Type in your average job';fine.textContent='';return;}
+    var months=j/total;
+    big.textContent=months>=1?('One job covers about '+(months>=10?Math.round(months):months.toFixed(1))+' months'):('About '+Math.ceil(total/j)+' jobs a month cover it');
+    fine.textContent='You need about '+(total/j).toFixed(1)+' jobs a month to cover the cost'+(num(day)<30?' (budget set to the $30/day minimum).':'.');
+  }
+  termBtns.forEach(function(b){b.addEventListener('click',function(){fee=+b.dataset.fee;termBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b);});calc();});});
+  [job,day].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('blur',function(){var n=num(el);if(n)el.value=Math.round(n).toLocaleString('en-US');calc();});});
+  calc();
+})();
+</script>
 </body>
 </html>
