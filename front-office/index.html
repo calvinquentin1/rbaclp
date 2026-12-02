@@ -100,6 +100,25 @@ tr.group td{background:var(--page);font-weight:700;font-size:12.5px;letter-spaci
 .step h3{font-size:18px;font-weight:700}
 .step p{color:var(--muted);font-size:14.5px}
 .dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--signal);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;color:var(--signal)}
+#top-sites{scroll-margin-top:90px}
+.tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.top{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.top .n{font-family:var(--display);font-weight:700;font-size:13px;color:var(--signal)}
+.top h3{font-size:17px;font-weight:700}
+.top p{color:var(--muted);font-size:14.5px;margin:0}
+.tally{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tally .dots{display:flex;gap:3px;flex-wrap:wrap}
+.tally i{width:8px;height:8px;border-radius:2px;background:var(--line)}
+.tally i.on{background:var(--lav-2)}
+.tally b{color:var(--ink);font-weight:600}
+.top.extra{background:var(--card-2)}
+.edge{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.edge div{border:1px dashed var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--muted)}
+.edge b{display:block;color:var(--good);font-family:var(--display);font-size:22px;margin-bottom:2px}
+.seetops{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:none;border:1px solid var(--line);color:var(--lav);border-radius:999px;padding:9px 16px;font:600 14px var(--body);cursor:pointer}
+.seetops:hover{border-color:var(--lav-2)}
+@media (max-width:900px){.tops,.edge{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tops,.edge{grid-template-columns:1fr}}
 .callout{margin-top:20px;background:var(--card-2);border-radius:14px;padding:16px 20px;font-size:15px;color:var(--muted)}
 .callout b{color:var(--ink)}
 
@@ -341,6 +360,7 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
       <span><svg><use href="#ck"/></svg>Already have a CRM? We build into it</span>
       <span><svg><use href="#ck"/></svg>Unlimited website edits</span>
     </div>
+    <button type="button" class="seetops" data-scroll="top-sites">See what the top HVAC and roofing websites have <span aria-hidden="true">&darr;</span></button>
   </header>
 
   <div class="plans">
@@ -480,6 +500,37 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
   </div>
 </section>
 
+<section style="padding-top:0" id="top-sites">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What the best websites have</span>
+      <h2>What the top HVAC and roofing websites all have in common</h2>
+      <p>We studied 16 of the most-reviewed HVAC and roofing companies in the US (every one 4.8 stars or higher, about 1,000 to 40,000 Google reviews) on a phone screen, and counted what they all do. Your website is built to this list, sized for your business.</p>
+    </div>
+    <div class="tops">
+      <div class="top"><span class="n">01</span><h3>Tap-to-call on the first screen</h3><p>The phone number taps to call without scrolling.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span><b>15</b> of 16</span></div></div>
+      <div class="top"><span class="n">02</span><h3>Book, schedule or quote button up top</h3><p>A clear next step right next to the call button.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">03</span><h3>The town in the page title</h3><p>The title Google shows names the service and the town.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><b>12</b> of 16</span></div></div>
+      <div class="top"><span class="n">04</span><h3>One page per service</h3><p>AC repair, furnace install and roof replacement each get their own page.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">05</span><h3>Pages for the towns they serve</h3><p>A real page for each town, not copy-paste. 14 of 16 have 10 or more.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">06</span><h3>Reviews on the home page</h3><p>With the review count and a link to the Google profile.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span><b>16</b> of 16</span></div></div>
+      <div class="top"><span class="n">07</span><h3>A financing page</h3><p>Monthly payment options for big jobs.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span><b>14</b> of 16</span></div></div>
+      <div class="top"><span class="n">08</span><h3>A blog kept up to date</h3><p>Guides and answers to homeowner questions, updated in the last 90 days.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><b>12</b> of 16</span></div></div>
+      <div class="top"><span class="n">09</span><h3>24/7 or emergency wording</h3><p>Says when and how to reach them after hours.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>11</b> of 16</span></div></div>
+      <div class="top"><span class="n">10</span><h3>A call button that follows you down the page</h3><p>A bar with Call (and often Text or Book) that stays on screen.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>10</b> of 16</span></div></div>
+      <div class="top"><span class="n">11</span><h3>Business info coded for Google</h3><p>Hours, phone and address in a format Google reads.</p><div class="tally"><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span><b>11</b> of 16</span></div></div>
+      <div class="top extra"><span class="n">12</span><h3>A trade extra</h3><p><b style="color:var(--ink)">HVAC:</b> online booking (7 of 8) and a coupons page (8 of 8).<br><b style="color:var(--ink)">Roofing:</b> instant quote tool (5 of 8) and "free inspection" up top (5 of 8).</p></div>
+    </div>
+    <div class="sec-head" style="margin:44px 0 18px"><h3 style="font-size:20px;color:var(--lav)">Few of the top sites do these yet. Yours can.</h3></div>
+    <div class="edge">
+      <div><b>5 of 16</b>show stars and the review count on the first screen.</div>
+      <div><b>5 of 16</b>show a real photo of their crew or truck up top.</div>
+      <div><b>3 of 16</b>have a light home page (under 2 MB) that loads fast on a phone.</div>
+    </div>
+    <p class="callout"><b>How we counted:</b> each company's website on a phone, checked on 2 Dec 2026. Financing, blog and booking tools are added when they fit your business. A great website helps people pick you; no one can honestly promise a Google ranking.</p>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
@@ -547,6 +598,7 @@ footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;
     t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.view,true);}});
   });
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.go,true);});});
+  document.querySelectorAll('[data-scroll]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
   show(/front-office|fo/.test(location.hash)?'fo':'ads',false);
   window.addEventListener('hashchange',function(){show(/front-office|fo/.test(location.hash)?'fo':'ads',false);});
 
