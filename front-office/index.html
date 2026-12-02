@@ -4,228 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Cosa Front Office Pricing</title>
-<meta name="description" content="Cosa Front Office pricing: AI receptionist, Google review agent, local texting number, CRM and Google presence for $297/month. Website add-on.">
-
+<title>Cosa Front Office | Pricing</title>
+<meta name="description" content="Cosa Front Office: AI receptionist for calls and texts, Google review agent, local texting number, CRM and Google presence for $297/month. Add a website for $397/month total.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: a contractor's job sheet. Price strip on top, then what each piece does, then the timeline. */
+/* Cosa Front Office pricing (2 Dec 2026). Same family as /ads-info: dark charcoal page, lavender display type, orange signal.
+   Order: hero -> 3 plans -> what's included (comparison) -> feature details -> setup timeline -> FAQ -> closing card. */
 :root{
-  --bg:#f3f5f7; --paper:#ffffff; --ink:#14212e; --muted:#566676; --line:#d8dee5;
-  --blue:#1d4f7a; --blue-soft:#e3ecf4; --orange:#e2711d; --orange-soft:#fdf0e5; --on-accent:#ffffff;
-  --display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --page:#16161A; --card:#202026; --card-2:#282830; --line:#33333C; --ink:#F4F2F8; --muted:#A9A6B8;
+  --lav:#E7D4F7; --lav-2:#C9B5F0; --signal:#FF8A3D; --signal-soft:rgba(255,138,61,.12); --good:#7FD3A2;
+  --display:"Poppins",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f161d; --paper:#17212b; --ink:#e8eef4; --muted:#9aaab9; --line:#2a3744;
-  --blue:#7fb2df; --blue-soft:#1c2e3e; --orange:#f08a3c; --orange-soft:#33241a; --on-accent:#14110d; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f161d; --paper:#17212b; --ink:#e8eef4; --muted:#9aaab9; --line:#2a3744;
-  --blue:#7fb2df; --blue-soft:#1c2e3e; --orange:#f08a3c; --orange-soft:#33241a; --on-accent:#14110d; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
-.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
-header{display:flex;flex-direction:column;gap:14px;max-width:720px}
-header h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;letter-spacing:-.01em}
-header p{margin:0;font-size:18px;color:var(--muted);max-width:60ch}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.02em}
-.brand i{width:12px;height:12px;background:var(--orange);display:inline-block;border-radius:2px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+section{padding-block:72px}
+.sec-head{display:flex;flex-direction:column;gap:12px;max-width:720px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);color:var(--lav);font-weight:700}
+.sec-head p{color:var(--muted);font-size:17px}
+.center{text-align:center;margin-inline:auto;align-items:center}
 
-/* price strip */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-.plan{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
-.plan.best{border:2px solid var(--orange);box-shadow:0 10px 30px -18px rgba(226,113,29,.55)}
-.tag{position:absolute;top:-12px;left:20px;background:var(--orange);color:var(--on-accent);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px}
-.plan h3{font-size:20px;font-weight:700}
-.price{display:flex;align-items:baseline;gap:6px;font-family:var(--display)}
-.price b{font-size:48px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.price span{color:var(--muted);font-family:var(--body);font-size:15px}
-.plan p{margin:0;color:var(--muted);font-size:15px}
-.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.plan li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start}
-.plan li::before{content:"";width:10px;height:10px;margin-top:7px;border:2px solid var(--blue);border-radius:2px}
-.plan.best li::before{border-color:var(--orange);background:var(--orange)}
-.fine{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
-.strip{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px;color:var(--blue);letter-spacing:.02em}
-.strip span{display:flex;align-items:center;gap:8px}
-.strip span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.02em}
+.logo i{width:12px;height:12px;border-radius:3px;background:var(--signal)}
+.nav span{color:var(--muted);font-size:14px}
+
+/* hero */
+.hero{padding-block:48px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--muted)}
+.pill b{color:var(--good);font-weight:600}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;max-width:900px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--lav)}
+.hero p{color:var(--muted);font-size:clamp(17px,2vw,19px);max-width:640px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.chips span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink)}
+.chips svg{width:18px;height:18px;color:var(--good)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:40px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;gap:18px;position:relative;min-width:0}
+.plan.best{background:linear-gradient(180deg,#2a2433 0%,var(--card) 60%);border:2px solid var(--signal);box-shadow:0 30px 60px -30px rgba(255,138,61,.35)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--signal);color:#1a1209;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:22px;font-weight:700}
+.plan .for{color:var(--muted);font-size:15px;min-height:48px}
+.price{display:flex;align-items:baseline;gap:6px}
+.price b{font-family:var(--display);font-size:56px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.price span{color:var(--muted);font-size:16px}
+.save{font-size:13.5px;font-weight:600;color:var(--good);margin-top:-8px}
+.nosetup{font-size:13.5px;color:var(--muted);margin-top:-8px}
+.plan hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:15px}
+.plan li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.plan li svg{width:20px;height:20px;margin-top:2px;color:var(--good)}
+.plan li.head{display:block;font-weight:700;color:var(--lav);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.plan .foot{margin-top:auto;padding-top:14px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line)}
+
+/* comparison */
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:15px 20px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+thead th{font-family:var(--display);font-size:15px;font-weight:700;background:var(--card-2);position:sticky;top:0}
+thead th small{display:block;font-family:var(--body);font-weight:500;color:var(--muted);font-size:13px}
+th.col,td.col{text-align:center;width:17%}
+thead th.hl{color:var(--signal)}
+td.hl{background:rgba(255,138,61,.05)}
+tbody tr:last-child td{border-bottom:0}
+td .what{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.yes{width:22px;height:22px;color:var(--good);display:inline-block}
+.no{color:#5d5b69;font-size:20px;line-height:1}
+tr.group td{background:var(--page);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--lav-2);padding-block:11px}
 
 /* features */
-section{display:flex;flex-direction:column;gap:22px}
-section>h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
-.lead{margin:0;color:var(--muted);max-width:62ch}
-.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.feat{background:var(--paper);padding:22px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.feat .what{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--signal-soft);display:grid;place-items:center;color:var(--signal)}
+.ico svg{width:24px;height:24px}
 .feat h3{font-size:19px;font-weight:700}
-.feat p{margin:0;font-size:15px;color:var(--muted)}
-.feat .win{color:var(--ink);font-weight:500;padding-left:12px;border-left:3px solid var(--orange)}
-.feat.web .what{color:var(--orange)}
+.feat p{color:var(--muted);font-size:15px}
+.feat .win{color:var(--ink);font-size:15px;font-weight:500;padding-top:12px;border-top:1px solid var(--line);margin-top:auto}
+.feat.web .ico{background:rgba(201,181,240,.14);color:var(--lav-2)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lav-2)}
 
 /* timeline */
-.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;counter-reset:s}
-.step{padding:0 18px 0 0;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
-.step .bar{height:6px;background:var(--blue-soft);border-radius:3px;position:relative;margin-bottom:10px}
-.step .bar::after{content:"";position:absolute;left:0;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:4px solid var(--blue)}
-.step:last-child .bar::after{border-color:var(--orange)}
-.when{font-family:var(--mono);font-size:13px;color:var(--blue);letter-spacing:.04em}
-.step:last-child .when{color:var(--orange)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.when{font-family:var(--display);font-weight:700;font-size:14px;color:var(--signal)}
 .step h3{font-size:18px;font-weight:700}
-.step p{margin:0;font-size:14.5px;color:var(--muted)}
-.note{background:var(--blue-soft);border-radius:10px;padding:16px 20px;font-size:15px;max-width:none}
-.note b{color:var(--ink)}
+.step p{color:var(--muted);font-size:14.5px}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--signal);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:15px;color:var(--signal)}
+.callout{margin-top:20px;background:var(--card-2);border-radius:14px;padding:16px 20px;font-size:15px;color:var(--muted)}
+.callout b{color:var(--ink)}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--signal);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--muted);font-size:15px;margin-top:10px}
+summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:4px}
 
-@media (max-width:860px){
-  .plans{grid-template-columns:1fr}
+/* closing */
+.close{background:linear-gradient(135deg,#2a2433,#202026);border:1px solid var(--line);border-radius:24px;padding:44px 32px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+.close h2{font-size:clamp(26px,3.6vw,36px);color:var(--lav)}
+.close p{color:var(--muted);margin-top:10px}
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum div{display:flex;justify-content:space-between;gap:12px;background:rgba(0,0,0,.2);border-radius:12px;padding:14px 18px;font-weight:600}
+.sum div span:last-child{font-family:var(--display);color:var(--ink)}
+.sum div.hl{border:1px solid var(--signal)}
+footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:24px}
+
+@media (max-width:920px){
+  .plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
   .plan.best{order:-1}
-  .timeline{grid-template-columns:1fr 1fr;row-gap:28px}
+  .plan .for{min-height:0}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .close{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  .features{grid-template-columns:1fr}
-  .timeline{grid-template-columns:1fr}
-  .price b{font-size:42px}
+@media (max-width:600px){
+  section{padding-block:52px}
+  .feats,.steps,.faq{grid-template-columns:1fr}
+  .price b{font-size:48px}
+  .nav span{display:none}
 }
 </style>
-<style>body{margin:0;-webkit-font-smoothing:antialiased}img{max-width:100%}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
 <div class="wrap">
-  <header>
-    <div class="brand"><i></i>COSA</div>
-    <div class="eyebrow">Front Office · pricing</div>
-    <h1>Every call answered. Every lead texted back. More Google reviews.</h1>
-    <p>The Front Office handles the work that slips through the cracks while you're on a job: missed calls, slow replies and forgotten review requests. Add a website and every quote request flows straight in.</p>
+  <nav class="nav"><div class="logo"><i></i>COSA</div><span>Front Office pricing</span></nav>
+
+  <header class="hero">
+    <span class="pill"><b>No setup fee</b> · Live in about 2 weeks</span>
+    <h1>Every call answered. Every lead followed up. <em>More Google reviews.</em></h1>
+    <p>The Front Office handles the work that slips through the cracks while you're on a job: missed calls, slow replies and forgotten review requests.</p>
+    <div class="chips">
+      <span><svg><use href="#ck"/></svg>Answers calls and texts 24/7</span>
+      <span><svg><use href="#ck"/></svg>Already have a CRM? We build into it</span>
+      <span><svg><use href="#ck"/></svg>Unlimited website edits</span>
+    </div>
   </header>
 
   <div class="plans">
-    <div class="plan">
+    <article class="plan">
       <h3>Front Office</h3>
-      <div class="price"><b>$297</b><span>/ month</span></div>
-      <p>Your phones, texts and Google reviews, handled.</p>
+      <p class="for">Your phones, texts and Google reviews, handled.</p>
+      <div class="price"><b>$297</b><span>/month</span></div>
+      <p class="nosetup">No setup fee</p>
+      <hr>
       <ul>
-        <li>AI receptionist for calls</li>
-        <li>AI receptionist for texts</li>
-        <li>Google review agent</li>
-        <li>Local texting number</li>
-        <li>CRM (or built into yours)</li>
-        <li>Google Business Profile set up</li>
-        <li>Free SEO audit</li>
+        <li><svg><use href="#ck"/></svg>AI receptionist for calls</li>
+        <li><svg><use href="#ck"/></svg>AI receptionist for texts</li>
+        <li><svg><use href="#ck"/></svg>Google review agent</li>
+        <li><svg><use href="#ck"/></svg>Local texting number</li>
+        <li><svg><use href="#ck"/></svg>CRM and phone app</li>
+        <li><svg><use href="#ck"/></svg>Google Business Profile setup</li>
+        <li><svg><use href="#ck"/></svg>Free SEO audit</li>
       </ul>
-      <div class="fine">No setup fee</div>
-    </div>
+      <p class="foot">For owners who have a website they're happy with.</p>
+    </article>
 
-    <div class="plan best">
-      <span class="tag">Most complete</span>
+    <article class="plan best">
+      <span class="badge">Most complete</span>
       <h3>Front Office + Website</h3>
-      <div class="price"><b>$397</b><span>/ month</span></div>
-      <p>Everything in the Front Office, plus a website built to bring in quote requests.</p>
+      <p class="for">Everything in the Front Office, plus a website built to bring in quote requests.</p>
+      <div class="price"><b>$397</b><span>/month</span></div>
+      <p class="save">Save $50/month vs. buying both</p>
+      <hr>
       <ul>
-        <li>Everything in the Front Office</li>
-        <li>Website built and hosted for you</li>
-        <li>Quote form connected to your CRM</li>
-        <li>AI receptionist replies to web leads</li>
-        <li>Unlimited edits</li>
+        <li class="head">Everything in Front Office, plus</li>
+        <li><svg><use href="#ck"/></svg>Website built and hosted for you</li>
+        <li><svg><use href="#ck"/></svg>A page for each service</li>
+        <li><svg><use href="#ck"/></svg>Quote form connected to your CRM</li>
+        <li><svg><use href="#ck"/></svg>AI receptionist replies to web leads in a minute</li>
+        <li><svg><use href="#ck"/></svg>Built around what homeowners search</li>
+        <li><svg><use href="#ck"/></svg>Unlimited edits</li>
       </ul>
-      <div class="fine">No setup fee · saves $50/month vs. buying both</div>
-    </div>
+      <p class="foot">No setup fee. Our pick for most owners.</p>
+    </article>
 
-    <div class="plan">
+    <article class="plan">
       <h3>Website</h3>
-      <div class="price"><b>$150</b><span>/ month</span></div>
-      <p>A clean, fast site that works on phones, built around what homeowners search for.</p>
+      <p class="for">A clean, fast site that works on phones, built around what homeowners search for.</p>
+      <div class="price"><b>$150</b><span>/month</span></div>
+      <p class="nosetup">No setup fee</p>
+      <hr>
       <ul>
-        <li>Built and hosted for you</li>
-        <li>Works on phones and computers</li>
-        <li>Your real photos and the towns you serve</li>
-        <li>Unlimited edits</li>
+        <li><svg><use href="#ck"/></svg>Built and hosted for you</li>
+        <li><svg><use href="#ck"/></svg>Works on phones and computers</li>
+        <li><svg><use href="#ck"/></svg>A page for each service</li>
+        <li><svg><use href="#ck"/></svg>Your real photos and the towns you serve</li>
+        <li><svg><use href="#ck"/></svg>Unlimited edits</li>
       </ul>
-      <div class="fine">No setup fee</div>
+      <p class="foot">The website on its own.</p>
+    </article>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">Compare plans</span>
+      <h2>What's included</h2>
+    </div>
+    <div class="cmp">
+      <table>
+        <thead><tr><th>Feature</th><th class="col">Front Office<small>$297/mo</small></th><th class="col hl">Front Office + Website<small>$397/mo</small></th><th class="col">Website<small>$150/mo</small></th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="4">Calls and texts</td></tr>
+          <tr><td>AI receptionist: calls<span class="what">Answers the calls you miss and texts you the details</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr><td>AI receptionist: texts<span class="what">Replies to every text and new lead within a minute</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr><td>Local texting number<span class="what">In your area code, registered with the carriers</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr><td>CRM and phone app<span class="what">Every lead and customer in one place</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr class="group"><td colspan="4">Google</td></tr>
+          <tr><td>Google review agent<span class="what">Asks every finished job for a review, plus one reminder</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr><td>Google Business Profile setup<span class="what">Photos, services, hours and the towns you serve</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr><td>Free SEO audit<span class="what">What's stopping people from finding you, and what to fix first</span></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr class="group"><td colspan="4">Website</td></tr>
+          <tr><td>Website built and hosted<span class="what">Works on phones and computers, with your real photos</span></td><td class="col"><span class="no">–</span></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td></tr>
+          <tr><td>A page for each service<span class="what">So Google knows exactly what you do</span></td><td class="col"><span class="no">–</span></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td></tr>
+          <tr><td>Quote form into your CRM<span class="what">New requests get a text back within a minute</span></td><td class="col"><span class="no">–</span></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><span class="no">–</span></td></tr>
+          <tr><td>Unlimited edits<span class="what">New service, photos or hours: just tell us</span></td><td class="col"><span class="no">–</span></td><td class="col hl"><svg class="yes"><use href="#ck"/></svg></td><td class="col"><svg class="yes"><use href="#ck"/></svg></td></tr>
+          <tr class="group"><td colspan="4">Setup</td></tr>
+          <tr><td>Setup fee</td><td class="col">$0</td><td class="col hl">$0</td><td class="col">$0</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
+</section>
 
-  <div class="strip"><span>No setup fee</span><span>Unlimited website edits</span><span>Already have a CRM? We build into it</span></div>
-
-  <section>
-    <div class="eyebrow">What you get</div>
-    <h2>What each piece does for you</h2>
-    <div class="features">
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What each piece does</span>
+      <h2>Built for owners who are on the job all day</h2>
+      <p>Each piece does one job you don't have time for, so leads stop slipping away.</p>
+    </div>
+    <div class="feats">
       <div class="feat">
-        <span class="what">Front Office</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
         <h3>AI receptionist: calls</h3>
         <p>Answers the calls you miss, takes the name, the job and the address, and texts you the details.</p>
         <p class="win">Like a receptionist who never takes a day off. You stop losing jobs because you were on a roof or under a house.</p>
       </div>
       <div class="feat">
-        <span class="what">Front Office</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
         <h3>AI receptionist: texts</h3>
-        <p>Replies to every text and new lead within a minute, asks what they need and keeps following up.</p>
-        <p class="win">The homeowner hears back from you first, while your competitors are still busy. Most people hire whoever answers first.</p>
+        <p>Replies to every text and new lead within a minute, asks what they need, and keeps following up.</p>
+        <p class="win">The homeowner hears back from you first, while your competitors are still busy.</p>
       </div>
       <div class="feat">
-        <span class="what">Front Office</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
         <h3>Google review agent</h3>
         <p>Texts every customer after a job asking for a Google review, sends a reminder, and helps you reply to reviews.</p>
-        <p class="win">Like hiring someone to chase every customer for a review, 24/7, with no sick days and no payroll. More reviews means more people pick you on Google.</p>
+        <p class="win">Like hiring someone to chase every customer for a review, 24/7, with no sick days and no payroll.</p>
       </div>
       <div class="feat">
-        <span class="what">Front Office</span>
-        <h3>Local texting number</h3>
-        <p>A phone number in your area code, registered with the phone carriers.</p>
-        <p class="win">Your texts actually arrive instead of getting blocked, and people see a local number they'll answer.</p>
-      </div>
-      <div class="feat">
-        <span class="what">Front Office</span>
-        <h3>CRM</h3>
-        <p>Every call, text, lead and customer in one app on your phone. Already have one? We build the receptionist into it.</p>
-        <p class="win">No more lost sticky notes or forgotten callbacks. You can see every lead and where it stands.</p>
-      </div>
-      <div class="feat">
-        <span class="what">Front Office</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
         <h3>Google presence</h3>
         <p>We set up and polish your Google Business Profile: photos, services, hours and the towns you serve.</p>
-        <p class="win">When someone sees your truck or your ad and looks you up, they find a real business. No profile looks like a scam.</p>
+        <p class="win">When someone sees your truck or your ad and looks you up, they find a real business, not nothing.</p>
       </div>
       <div class="feat">
-        <span class="what">Front Office</span>
-        <h3>Free SEO audit</h3>
-        <p>We check your website and Google listing against what homeowners search for, like "roof leak" plus your town.</p>
-        <p class="win">You see exactly what's stopping people from finding you on Google, and what to fix first.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></div>
+        <h3>CRM and local number</h3>
+        <p>Every call, text, lead and customer in one app on your phone, with a texting number in your area code.</p>
+        <p class="win">No more lost sticky notes or forgotten callbacks, and your texts actually get delivered.</p>
       </div>
       <div class="feat web">
-        <span class="what">Website add-on</span>
-        <h3>Website built around what people search</h3>
-        <p>Built and hosted by us. The quote form goes straight into your CRM, and new edits are free.</p>
-        <p class="win">Someone asks for a quote and gets a text within a minute, while the words homeowners type into Google are right there on your site.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <span class="tag">Website add-on</span>
+        <h3>A website that brings in quotes</h3>
+        <p>Built and hosted by us, with a page for each service and the words homeowners type into Google.</p>
+        <p class="win">Someone asks for a quote and gets a text back within a minute, even while you're on a job.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="eyebrow">What to expect</div>
-    <h2>From sign-up to running</h2>
-    <div class="timeline">
-      <div class="step"><div class="bar"></div><span class="when">Day 0</span><h3>You sign up</h3><p>Payment link on the call, then a 20-30 minute onboarding call within 2 business days.</p></div>
-      <div class="step"><div class="bar"></div><span class="when">Days 2-3</span><h3>Calls answered</h3><p>The AI receptionist starts picking up the calls you miss.</p></div>
-      <div class="step"><div class="bar"></div><span class="when">Within a week</span><h3>Website, first version</h3><p>You review it and tell us what to change. Edits are unlimited.</p></div>
-      <div class="step"><div class="bar"></div><span class="when">Usually within 2 weeks</span><h3>Texting and reviews live</h3><p>As soon as the phone carriers approve your number, texts and review requests start going out.</p></div>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What to expect</span>
+      <h2>From sign-up to running</h2>
     </div>
-    <p class="note"><b>Two steps we don't control:</b> the phone carriers approving your texting number and Google verifying your profile. Both usually go through on the timeline above.</p>
-  </section>
+    <div class="steps">
+      <div class="step"><span class="dot">1</span><span class="when">Day 0</span><h3>You sign up</h3><p>Then a 20-30 minute onboarding call within 2 business days.</p></div>
+      <div class="step"><span class="dot">2</span><span class="when">Days 2-3</span><h3>Calls answered</h3><p>The AI receptionist starts picking up the calls you miss.</p></div>
+      <div class="step"><span class="dot">3</span><span class="when">Within a week</span><h3>Website, first version</h3><p>You review it on your phone and tell us what to change.</p></div>
+      <div class="step"><span class="dot">4</span><span class="when">Usually within 2 weeks</span><h3>Texting and reviews live</h3><p>Once the carriers approve your number, texts and review requests start.</p></div>
+    </div>
+    <p class="callout"><b>Two steps we don't control:</b> the phone carriers approving your texting number, and Google verifying your profile. Both usually go through on this timeline.</p>
+  </div>
+</section>
 
-  <footer>
-    <span><b>What we never ask for:</b> passwords to your Google or email. Access is always given by invite.</span>
-    <span>Cosa · Front Office</span>
-  </footer>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Questions</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is there a setup fee?</summary><p>No. There's no setup fee on the Front Office or the website.</p></details>
+      <details><summary>I already have a CRM. Can I keep it?</summary><p>Yes. We build the AI receptionist into the system you already use, at the same price.</p></details>
+      <details><summary>What do you need from me?</summary><p>One 20-30 minute onboarding call, your services and the towns you serve, and 10-20 photos of your work. Phone pictures are fine.</p></details>
+      <details><summary>Do you need my passwords?</summary><p>No. You give us access by invite, for example adding us as a manager on your Google profile. We never ask for your Google or email password.</p></details>
+      <details><summary>Are texts and calls included?</summary><p>Texts and AI call minutes are billed by use on top of the monthly price, at about 1 cent per text.</p></details>
+      <details><summary>Can you get me to the top of Google?</summary><p>No one can honestly promise a ranking. We set up your profile and website the way Google asks, and the review agent keeps new reviews coming, which is what Google rewards.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="close">
+    <div>
+      <h2>Stop losing the work you already get.</h2>
+      <p>Every missed call answered, every lead followed up, and every finished job asked for a review.</p>
+    </div>
+    <div class="sum">
+      <div><span>Front Office</span><span>$297/mo</span></div>
+      <div class="hl"><span>Front Office + Website</span><span>$397/mo</span></div>
+      <div><span>Website</span><span>$150/mo</span></div>
+    </div>
+  </div>
+  <footer><span>Cosa · Front Office</span><span>No setup fee on any plan</span></footer>
 </div>
-
 </body>
 </html>
