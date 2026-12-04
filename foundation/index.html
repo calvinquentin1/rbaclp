@@ -150,6 +150,30 @@ html{scroll-behavior:smooth}
 .note{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 @media (max-width:860px){.flow,.score{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.flow,.score,.chk{grid-template-columns:1fr}}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50}
+.rail ol{list-style:none;margin:0;padding:10px 0;display:flex;flex-direction:column;gap:4px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;padding:5px 4px;color:var(--muted)}
+.rail .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);transition:all .2s}
+.rail .lb{font:600 13px/1 var(--display);background:#2E2E36;border:1px solid var(--line);color:var(--ink);padding:7px 11px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:all .18s;pointer-events:none}
+.rail a:hover .lb,.rail a:focus-visible .lb,.rail a.on .lb{opacity:1;transform:none}
+.rail a.on .dot{background:var(--lav-2);border-color:var(--lav-2);transform:scale(1.25)}
+.rail a:hover .dot{border-color:var(--lav)}
+.rail a.on .lb{background:var(--lav-2);color:#1B1530;border-color:var(--lav-2)}
+.railbtn{display:none}
+[id^="t-"]{scroll-margin-top:20px}
+@media (max-width:1240px){.rail a:not(:hover):not(:focus-visible) .lb{opacity:0}.rail a.on:not(:hover) .lb{opacity:0}}
+@media (max-width:860px){
+ .rail{top:auto;bottom:16px;right:16px;transform:none}
+ .railbtn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--display);padding:12px 16px;border-radius:999px;border:1px solid var(--lav-2);background:var(--lav-2);color:#1B1530;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);cursor:pointer}
+ .railbtn svg{width:18px;height:18px}
+ .rail ol{display:none;position:absolute;right:0;bottom:56px;background:#222228;border:1px solid var(--line);border-radius:14px;padding:8px;min-width:230px;box-shadow:0 20px 50px -10px rgba(0,0,0,.7);max-height:70vh;overflow:auto}
+ .rail.open ol{display:flex}
+ .rail a{justify-content:space-between;flex-direction:row-reverse;padding:11px 12px;border-radius:9px}
+ .rail .lb,.rail a:not(:hover):not(:focus-visible) .lb,.rail a.on:not(:hover) .lb{opacity:1;transform:none;background:none;border:0;padding:0;font-size:16px;color:var(--ink)}
+ .rail a.on{background:#2E2E36}.rail a.on .lb{color:var(--lav)}
+ body{padding-bottom:70px}
+}
+
 </style>
 </head>
 <body>
@@ -161,7 +185,6 @@ html{scroll-behavior:smooth}
  <h1 id="t-top">Before you pay for marketing, fix what customers check first.</h1>
  <div class="statline"><span><b>Google</b> profile</span><i class="sep"></i><span><b>Reviews</b></span><i class="sep"></i><span><b>Website</b></span><i class="sep"></i><span class="lav"><b>Fast</b> replies</span></div>
  <p class="lead">Marketing brings people to your door. These four things decide if they walk in. Get them right first and every dollar you spend on ads works harder. Skip them and you pay to send people somewhere they won't call.</p>
- <a class="hearbtn" href="#t-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Score your business in 2 minutes</a>
 </div></section>
 
 <section class="card" aria-labelledby="t-inside"><div class="pad">
@@ -282,7 +305,7 @@ html{scroll-behavior:smooth}
  <p class="lead">Want to know where you stand? Ask us for a free check of your Google profile, reviews and website. We'll show you what to fix first.</p>
 </div></section>
 
-<section class="card sources" aria-labelledby="t-src"><div class="pad">
+<section class="card sources" id="t-src"><div class="pad">
  <p class="kicker">Sources</p>
  <ol>
   <li>Google Business Profile Help, "Tips to improve your local ranking on Google": customers are 70% more likely to visit and 50% more likely to consider purchasing from businesses with a complete Business Profile. <a href="https://support.google.com/business/answer/10515606">support.google.com/business/answer/10515606</a></li>
@@ -297,5 +320,19 @@ html{scroll-behavior:smooth}
 
 <footer class="foot"><span>cosa marketing</span><span>Owner's guide · December 2026</span></footer>
 </main>
+<nav class="rail" aria-label="Contents"><button class="railbtn" type="button" aria-expanded="false" aria-controls="raillist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Contents</button><ol id="raillist"><li><a href="#t-top" data-t="t-top"><span class="lb">Start</span><span class="dot"></span></a></li><li><a href="#t-path" data-t="t-path"><span class="lb">Before they call</span><span class="dot"></span></a></li><li><a href="#t-gbp" data-t="t-gbp"><span class="lb">Google profile</span><span class="dot"></span></a></li><li><a href="#t-rev" data-t="t-rev"><span class="lb">Reviews</span><span class="dot"></span></a></li><li><a href="#t-web" data-t="t-web"><span class="lb">Website</span><span class="dot"></span></a></li><li><a href="#t-fast" data-t="t-fast"><span class="lb">Answering fast</span><span class="dot"></span></a></li><li><a href="#t-mkt" data-t="t-mkt"><span class="lb">Then marketing</span><span class="dot"></span></a></li><li><a href="#t-check" data-t="t-check"><span class="lb">Score yourself</span><span class="dot"></span></a></li><li><a href="#t-help" data-t="t-help"><span class="lb">How we help</span><span class="dot"></span></a></li><li><a href="#t-src" data-t="t-src"><span class="lb">Sources</span><span class="dot"></span></a></li></ol></nav>
+<script>
+(function(){const rail=document.querySelector('.rail'),btn=rail.querySelector('.railbtn'),links=[...rail.querySelectorAll('a')];
+const secs=links.map(a=>document.getElementById(a.dataset.t)).filter(Boolean);
+const setActive=id=>links.forEach(a=>a.classList.toggle('on',a.dataset.t===id));
+const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+const io=new IntersectionObserver(es=>{if(atEnd())return setActive(secs[secs.length-1].id);es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-35% 0px -60% 0px'});
+secs.forEach(s=>io.observe(s));setActive('t-top');
+addEventListener('scroll',()=>{if(atEnd())setActive(secs[secs.length-1].id)},{passive:true});
+btn.addEventListener('click',()=>{const o=rail.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+links.forEach(a=>a.addEventListener('click',()=>{rail.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
+document.addEventListener('click',e=>{if(!rail.contains(e.target)){rail.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){rail.classList.remove('open');btn.setAttribute('aria-expanded','false')}});})();
+</script>
 </body>
 </html>
